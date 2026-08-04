@@ -3,190 +3,295 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IIITK Student Portal</title>
+    <title>IIITK Student Portal - Semester III</title>
+
     <style>
         :root {
             --bg-color: #0f172a;
             --card-bg: rgba(30, 41, 59, 0.7);
-            --accent-cyan: #06b6d4;
-            --accent-pink: #ec4899;
-            --accent-green: #10b981;
+
+            --cyan: #06b6d4;
+            --pink: #ec4899;
+            --green: #10b981;
+            --orange: #f97316;
+            --purple: #8b5cf6;
+            --yellow: #eab308;
+            --blue: #3b82f6;
+
             --text-main: #f1f5f9;
             --text-dim: #94a3b8;
         }
 
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.15) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.15) 0px, transparent 50%);
-            color: var(--text-main);
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+        *{
+            box-sizing:border-box;
         }
 
-        .container {
-            max-width: 1000px;
-            width: 90%;
-            padding: 20px;
+        body{
+            margin:0;
+            padding:0;
+            font-family:'Segoe UI',sans-serif;
+            color:var(--text-main);
+
+            background:#0f172a;
+            background-image:
+            radial-gradient(at 0% 0%, rgba(6,182,212,.18), transparent 50%),
+            radial-gradient(at 100% 100%, rgba(236,72,153,.18), transparent 50%);
+            min-height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
         }
 
-        header {
-            text-align: center;
-            margin-bottom: 50px;
-            animation: fadeIn 1s ease-out;
+        .container{
+            width:92%;
+            max-width:1200px;
+            padding:40px 20px;
         }
 
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            background: linear-gradient(to right, var(--accent-cyan), var(--accent-pink));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -1px;
+        header{
+            text-align:center;
+            margin-bottom:50px;
+            animation:fadeIn .8s ease;
         }
 
-        .subtitle {
-            color: var(--text-dim);
-            font-size: 1.1rem;
+        h1{
+            margin:0;
+            font-size:2.8rem;
+            background:linear-gradient(90deg,var(--cyan),var(--pink));
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
         }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
+        .subtitle{
+            color:var(--text-dim);
+            margin-top:10px;
+            font-size:1.1rem;
         }
 
-        /* CARD STYLING */
-        .card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 25px;
-            text-decoration: none;
-            color: var(--text-main);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-            backdrop-filter: blur(10px);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 120px;
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:22px;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-cyan);
-            box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.3);
+        .card{
+            background:var(--card-bg);
+            backdrop-filter:blur(12px);
+
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:18px;
+
+            text-decoration:none;
+            color:white;
+
+            padding:25px;
+            position:relative;
+
+            transition:.3s;
+            overflow:hidden;
+
+            display:flex;
+            flex-direction:column;
+            justify-content:space-between;
+
+            min-height:150px;
         }
 
-        .card-icon {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            display: inline-block;
+        .card:hover{
+            transform:translateY(-8px);
         }
 
-        .card-title {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin: 0;
+        .status{
+            position:absolute;
+            right:18px;
+            top:18px;
+
+            width:10px;
+            height:10px;
+            border-radius:50%;
+            background:#10b981;
+            box-shadow:0 0 10px #10b981;
         }
 
-        .card-id {
-            font-size: 0.8rem;
-            color: var(--text-dim);
-            font-family: monospace;
-            margin-top: 5px;
+        .card-icon{
+            font-size:34px;
         }
 
-        /* Specific Color Accents per Subject */
-        .ds:hover { border-color: var(--accent-green); box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.3); }
-        .dd:hover { border-color: var(--accent-pink); box-shadow: 0 10px 30px -10px rgba(236, 72, 153, 0.3); }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .card-title{
+            font-size:1.25rem;
+            font-weight:600;
+            margin-top:15px;
         }
 
-        /* STATUS BADGE */
-        .status {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            width: 8px;
-            height: 8px;
-            background-color: var(--accent-green);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--accent-green);
+        .card-id{
+            margin-top:8px;
+            color:var(--text-dim);
+            font-family:monospace;
+        }
+
+        .algo:hover{
+            border-color:var(--green);
+            box-shadow:0 12px 28px rgba(16,185,129,.35);
+        }
+
+        .db:hover{
+            border-color:var(--blue);
+            box-shadow:0 12px 28px rgba(59,130,246,.35);
+        }
+
+        .toc:hover{
+            border-color:var(--purple);
+            box-shadow:0 12px 28px rgba(139,92,246,.35);
+        }
+
+        .prob:hover{
+            border-color:var(--yellow);
+            box-shadow:0 12px 28px rgba(234,179,8,.35);
+        }
+
+        .it:hover{
+            border-color:var(--orange);
+            box-shadow:0 12px 28px rgba(249,115,22,.35);
+        }
+
+        .ds:hover{
+            border-color:var(--cyan);
+            box-shadow:0 12px 28px rgba(6,182,212,.35);
+        }
+
+        .bio:hover{
+            border-color:var(--pink);
+            box-shadow:0 12px 28px rgba(236,72,153,.35);
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <div class="container">
-        <header>
-            <h1>MY ACADEMIC HUB</h1>
-            <div class="subtitle">IIIT Kottayam • Batch 2025 • Sem II</div>
-        </header>
+<div class="container">
 
-        <div class="grid">
-            <a href="https://lmsug25.iiitkottayam.ac.in/course/view.php?id=46" class="card ds" target="_blank">
-                <div class="status"></div>
-                <div class="card-icon">🌲</div>
-                <div>
-                    <div class="card-title">Data Structures</div>
-                    <div class="card-id">CS201 • ID: 46</div>
-                </div>
-            </a>
-
-            <a href="https://lmsug25.iiitkottayam.ac.in/course/view.php?id=42" class="card dd" target="_blank">
-                <div class="card-icon">⚡</div>
-                <div>
-                    <div class="card-title">Digital Design</div>
-                    <div class="card-id">EC201 • ID: 42</div>
-                </div>
-            </a>
-
-            <a href="https://lmsug25.iiitkottayam.ac.in/course/view.php?id=50" class="card" target="_blank">
-                <div class="card-icon">💻</div>
-                <div>
-                    <div class="card-title">Computer Org.</div>
-                    <div class="card-id">CS202 • ID: 50</div>
-                </div>
-            </a>
-
-            <a href="https://lmsug25.iiitkottayam.ac.in/course/view.php?id=54" class="card" target="_blank">
-                <div class="card-icon">🛠️</div>
-                <div>
-                    <div class="card-title">IT Workshop II</div>
-                    <div class="card-id">CS203 • ID: 54</div>
-                </div>
-            </a>
-
-            <a href="https://lmsug25.iiitkottayam.ac.in/course/view.php?id=38" class="card" target="_blank">
-                <div class="card-icon">📐</div>
-                <div>
-                    <div class="card-title">Calculus & LA</div>
-                    <div class="card-id">MA201 • ID: 38</div>
-                </div>
-            </a>
-
-            <a href="https://lmsug25.iiitkottayam.ac.in/course/view.php?id=58" class="card dd" target="_blank">
-                <div class="card-icon">🧠</div>
-                <div>
-                    <div class="card-title">Personality Dev.</div>
-                    <div class="card-id">HS201 • ID: 58</div>
-                </div>
-            </a>
-        </div>
+<header>
+    <h1>MY ACADEMIC HUB</h1>
+    <div class="subtitle">
+        IIIT Kottayam • Batch 2025 • Semester III
     </div>
+</header>
+
+<div class="grid">
+
+    <a href="https://lmsug25.iiitkottayam.ac.in/course/view.php?id=69"
+       class="card algo" target="_blank">
+
+        <div class="status"></div>
+
+        <div class="card-icon">⚙️</div>
+
+        <div>
+            <div class="card-title">Design & Analysis of Algorithms</div>
+            <div class="card-id">ID : 69</div>
+        </div>
+
+    </a>
+
+    <a href="https://lmsug25.iiitkottayam.ac.in/course/view.php?id=73"
+       class="card ds" target="_blank">
+
+        <div class="status"></div>
+
+        <div class="card-icon">🌳</div>
+
+        <div>
+            <div class="card-title">Data Structures II</div>
+            <div class="card-id">ID : 73</div>
+        </div>
+
+    </a>
+
+    <a href="https://lmsug25.iiitkottayam.ac.in/course/view.php?id=71"
+       class="card db" target="_blank">
+
+        <div class="status"></div>
+
+        <div class="card-icon">🗄️</div>
+
+        <div>
+            <div class="card-title">Database Management Systems</div>
+            <div class="card-id">ID : 71</div>
+        </div>
+
+    </a>
+
+    <a href="https://lmsug25.iiitkottayam.ac.in/course/view.php?id=70"
+       class="card toc" target="_blank">
+
+        <div class="status"></div>
+
+        <div class="card-icon">📘</div>
+
+        <div>
+            <div class="card-title">Theory of Computation</div>
+            <div class="card-id">ID : 70</div>
+        </div>
+
+    </a>
+
+    <a href="https://lmsug25.iiitkottayam.ac.in/course/view.php?id=68"
+       class="card prob" target="_blank">
+
+        <div class="status"></div>
+
+        <div class="card-icon">📊</div>
+
+        <div>
+            <div class="card-title">Probability, Statistics & Random Processes</div>
+            <div class="card-id">ID : 68</div>
+        </div>
+
+    </a>
+
+    <a href="https://lmsug25.iiitkottayam.ac.in/course/view.php?id=72"
+       class="card it" target="_blank">
+
+        <div class="status"></div>
+
+        <div class="card-icon">💻</div>
+
+        <div>
+            <div class="card-title">IT Workshop III</div>
+            <div class="card-id">ID : 72</div>
+        </div>
+
+    </a>
+
+    <a href="https://lmsug25.iiitkottayam.ac.in/course/view.php?id=86"
+       class="card bio" target="_blank">
+
+        <div class="status"></div>
+
+        <div class="card-icon">🧬</div>
+
+        <div>
+            <div class="card-title">Introduction to Bioinformatics</div>
+            <div class="card-id">ID : 86</div>
+        </div>
+
+    </a>
+
+</div>
+
+</div>
 
 </body>
 </html>
